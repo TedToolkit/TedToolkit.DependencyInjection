@@ -64,4 +64,4 @@ See [contributor guidance](CLAUDE.md) for language and source conventions.
 
 ## License
 
-[LGPL-3.0-only](COPYING.LESSER), with the accompanying [GPL terms](COPYING).
+[MIT](LICENSE).
