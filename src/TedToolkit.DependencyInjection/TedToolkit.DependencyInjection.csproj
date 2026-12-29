@@ -9,6 +9,7 @@
     <IsPackable>true</IsPackable>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <Description>Compile-time service registration and dependency modules for Microsoft.Extensions.DependencyInjection.</Description>
+    <PackageTags>dependency-injection;di;msdi;source-generator;roslyn;aot</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <IsAotCompatible Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">true</IsAotCompatible>
     <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
