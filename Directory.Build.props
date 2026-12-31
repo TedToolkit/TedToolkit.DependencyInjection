@@ -9,5 +9,6 @@
     <IsPackable>false</IsPackable>
     <PackageProjectUrl>https://github.com/TedToolkit/TedToolkit.DependencyInjection</PackageProjectUrl>
     <RepositoryUrl>https://github.com/TedToolkit/TedToolkit.DependencyInjection</RepositoryUrl>
+    <PackageLicenseExpression Condition="'$(PackageLicenseExpression)' == ''">MIT</PackageLicenseExpression>
   </PropertyGroup>
 </Project>

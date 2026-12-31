@@ -45,24 +45,23 @@ Older target frameworks are provided for compatibility. This does not extend the
 
 ## Development
 
-Clone with submodules, or initialize them after cloning:
+MSBuild restores the shared configuration from the version of `TedToolkit.Build.Sdk` pinned in `global.json`. Run these commands from the repository root:
 
 ```sh
-git submodule update --init --recursive
 dotnet build TedToolkit.DependencyInjection.slnx -c Release
 dotnet run --project tests/TedToolkit.DependencyInjection.Tests -c Release
 dotnet pack src/TedToolkit.DependencyInjection -c Release -o artifacts/packages
 ```
 
-The solution contains the runtime, generator and analyzers, IDE code fixes, and one TUnit test project. Tests compile and execute generated consumers against the real DI container and verify analyzer suggestions and code fixes. `Build/` integrates the shared TedToolkit pipeline; copy `Build/appsettings.example.json` to `Build/appsettings.json` before running `dotnet run --project Build -c Release`.
+The solution contains the runtime, generator and analyzers, IDE code fixes, and one TUnit test project. Tests compile and execute generated consumers against the real DI container and verify analyzer suggestions and code fixes. GitHub Actions uses the shared TedToolkit workflow.
 
 The package verification also builds a .NET Standard 2.0 consumer that references only this package and
 checks that Microsoft.Extensions.DependencyInjection itself is absent from that consumer's dependency graph.
 
-On Windows, run `./Build/Verify-Package.ps1` to pack the library, compile a package-only consumer for every target, and execute the .NET Framework and .NET consumers. Add `-NativeAot` to publish and execute .NET 8/9/10 native executables; this requires the Windows C++ build tools. To select one native target, use `-NativeAot -NativeAotFrameworks net10.0`. Consumers targeting .NET 6 and 7 allow runtime roll-forward when those runtimes are unavailable. Standard targets are compiled as libraries. The package fixture stays outside the main solution so it can validate the packed assets independently of source project references. A Windows CI job runs the complete package and Native AOT verification on every push.
+On Windows, run `./Build/Verify-Package.ps1` to pack the library, compile a package-only consumer for every target, and execute the .NET Framework and .NET consumers. Add `-NativeAot` to publish and execute .NET 8/9/10/11 native executables; this requires the Windows C++ build tools. To select one native target, use `-NativeAot -NativeAotFrameworks net11.0`. Consumers targeting .NET 6 and 7 allow runtime roll-forward when those runtimes are unavailable. Standard targets are compiled as libraries. The package fixture stays outside the main solution so it can validate the packed assets independently of source project references. A Windows CI job runs the complete package and Native AOT verification on every push.
 
 See [contributor guidance](CLAUDE.md) for language and source conventions.
 
 ## License
 
-[LGPL-3.0-only](COPYING.LESSER), with the accompanying [GPL terms](COPYING).
+[MIT](LICENSE).
